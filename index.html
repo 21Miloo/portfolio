@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Camilo Lopez | Backend & AI Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+ 
+    <!-- STARFIELD -->
+    <canvas id="starfield"></canvas>
+ 
+    <!-- NAV -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">camilo<span class="blink">_</span></a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#habilidades">Skills</a></li>
+                <li><a href="#proyectos">Projects</a></li>
+                <li><a href="#educacion">Education</a></li>
+                <li><a href="#contacto">Contact</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+ 
+    <!-- HERO -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <span class="hero-tag">// open to work &mdash; backend &amp; AI</span>
+                <h1 class="hero-name">Camilo<br><span class="accent">Lopez</span></h1>
+                <p class="hero-title">Backend Developer &amp; Electronics Engineer</p>
+                <p class="hero-description">
+                    I build reliable backend systems and intelligent agents. I don't settle for code that "just works" — I need to understand why it works, then make it better.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#proyectos" class="btn btn-primary">View Projects</a>
+                    <a href="#contacto" class="btn btn-outline">Contact Me</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <!-- Replace with: <img src="foto.jpg" class="hero-avatar" alt="Camilo Lopez"> -->
+                <div class="avatar-placeholder">CL</div>
+            </div>
+        </div>
+    </section>
+ 
+    <!-- ABOUT -->
+    <section id="about">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <h2 class="section-title">About Me</h2>
+                <p class="section-subtitle">Backend engineer with a growing focus on AI systems</p>
+                <div class="section-line"></div>
+            </div>
+            <div class="traits-grid">
+ 
+                <div class="trait-card fade-in">
+                    <div class="trait-icon">&#9881;</div>
+                    <h3>Backend & AI Focus</h3>
+                    <p>I build REST APIs, backend services, and AI agents. My current stack is TypeScript + Node.js on the backend and AWS Bedrock for generative AI integrations.</p>
+                </div>
+ 
+                <div class="trait-card fade-in">
+                    <div class="trait-icon">&#128188;</div>
+                    <h3>Real-World Experience</h3>
+                    <p>Level 3 technical support at a telecom company. I've debugged complex infrastructure issues under pressure and translated technical problems into clear solutions.</p>
+                </div>
+ 
+                <div class="trait-card fade-in">
+                    <div class="trait-icon">&#128295;</div>
+                    <h3>Engineering Mindset</h3>
+                    <p>Electronics engineering student at Universidad de Antioquia. I approach software the same way I approach circuits — from first principles, not just documentation.</p>
+                </div>
+ 
+                <div class="trait-card fade-in">
+                    <div class="trait-icon">&#127758;</div>
+                    <h3>Available for Work</h3>
+                    <p>Open to backend or AI-focused roles — freelance or full-time. Based in Colombia, comfortable working remotely with international teams.</p>
+                </div>
+ 
+            </div>
+ 
+            <div class="interests-bar fade-in">
+                <div class="interest-item">
+                    <span>&#128640;</span>
+                    <span>Space</span>
+                </div>
+                <div class="interest-item">
+                    <span>&#9889;</span>
+                    <span>Electronics</span>
+                </div>
+                <div class="interest-item">
+                    <span>&#129302;</span>
+                    <span>Artificial Intelligence</span>
+                </div>
+                <div class="interest-item">
+                    <span>&#9883;</span>
+                    <span>Physics</span>
+                </div>
+                <div class="interest-item">
+                    <span>&#128187;</span>
+                    <span>Technology</span>
+                </div>
+            </div>
+        </div>
+    </section>
+ 
+    <!-- SKILLS -->
+    <section id="habilidades">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <h2 class="section-title">Skills</h2>
+                <p class="section-subtitle">Tech stack & tools</p>
+                <div class="section-line"></div>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-category fade-in">
+                    <div class="skill-category-header">
+                        <div class="skill-category-icon">&#9881;</div>
+                        <h3>Backend</h3>
+                    </div>
+                    <div class="skill-tags">
+                        <span class="skill-tag">TypeScript</span>
+                        <span class="skill-tag">Node.js</span>
+                        <span class="skill-tag">NestJS</span>
+                        <span class="skill-tag">Express.js</span>
+                        <span class="skill-tag">Java</span>
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">Zod</span>
+                    </div>
+                </div>
+                <div class="skill-category fade-in">
+                    <div class="skill-category-header">
+                        <div class="skill-category-icon">&#129302;</div>
+                        <h3>AI & Cloud</h3>
+                    </div>
+                    <div class="skill-tags">
+                        <span class="skill-tag">AWS Bedrock</span>
+                        <span class="skill-tag">AI Agents</span>
+                        <span class="skill-tag">LLMs</span>
+                        <span class="skill-tag">Strands SDK</span>
+                        <span class="skill-tag">LiteLLM</span>
+                    </div>
+                </div>
+                <div class="skill-category fade-in">
+                    <div class="skill-category-header">
+                        <div class="skill-category-icon">&#128451;</div>
+                        <h3>DB & Tools</h3>
+                    </div>
+                    <div class="skill-tags">
+                        <span class="skill-tag">MySQL</span>
+                        <span class="skill-tag">Git</span>
+                        <span class="skill-tag">GitHub</span>
+                        <span class="skill-tag">REST APIs</span>
+                        <span class="skill-tag">JWT</span>
+                    </div>
+                </div>
+                <div class="skill-category fade-in">
+                    <div class="skill-category-header">
+                        <div class="skill-category-icon">&#127760;</div>
+                        <h3>Networking</h3>
+                    </div>
+                    <div class="skill-tags">
+                        <span class="skill-tag">CCNA v7</span>
+                        <span class="skill-tag">IPv4/IPv6</span>
+                        <span class="skill-tag">Ethernet</span>
+                        <span class="skill-tag">Routers</span>
+                        <span class="skill-tag">VPN</span>
+                        <span class="skill-tag">SSO</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+ 
+    <!-- PROJECTS -->
+    <section id="proyectos">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <h2 class="section-title">Projects</h2>
+                <p class="section-subtitle">What I've built</p>
+                <div class="section-line"></div>
+            </div>
+            <div class="projects-grid">
+ 
+                <div class="project-card fade-in">
+                    <div class="project-img">&#128421;</div>
+                    <div class="project-info">
+                        <h3>REST API — [Your project name]</h3>
+                        <p>RESTful API built with Express and TypeScript. Includes JWT authentication, schema validation with Zod, and MySQL persistence.</p>
+                        <div class="project-tech">
+                            <span>TypeScript</span>
+                            <span>Express</span>
+                            <span>MySQL</span>
+                            <span>Zod</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/YOUR_USER/YOUR_REPO" target="_blank">&#128279; GitHub</a>
+                            <a href="#" target="_blank">&#9654; Demo</a>
+                        </div>
+                    </div>
+                </div>
+ 
+                <div class="project-card fade-in">
+                    <div class="project-img">&#129302;</div>
+                    <div class="project-info">
+                        <h3>AI Agent — [Your project name]</h3>
+                        <p>AI agent built on AWS Bedrock using the Strands SDK. Natural language processing and task automation with LLM orchestration.</p>
+                        <div class="project-tech">
+                            <span>AWS Bedrock</span>
+                            <span>Python</span>
+                            <span>Strands SDK</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/YOUR_USER/YOUR_REPO" target="_blank">&#128279; GitHub</a>
+                        </div>
+                    </div>
+                </div>
+ 
+            </div>
+        </div>
+    </section>
+ 
+    <!-- EDUCATION -->
+    <section id="educacion">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <h2 class="section-title">Education</h2>
+                <p class="section-subtitle">Academic background</p>
+                <div class="section-line"></div>
+            </div>
+            <div class="education-grid">
+                <div class="education-card fade-in">
+                    <div class="education-icon">&#127891;</div>
+                    <h3>Electronics Engineering</h3>
+                    <p class="institution">Universidad de Antioquia</p>
+                    <p class="period">2024 &mdash; Present</p>
+                </div>
+                <div class="education-card fade-in">
+                    <div class="education-icon">&#128187;</div>
+                    <h3>Computer Engineering</h3>
+                    <p class="institution">Institución Universitaria de Envigado</p>
+                    <p class="period">2022 &mdash; 2024 &nbsp;<span class="edu-note">Transfer to UdeA</span></p>
+                </div>
+                <div class="education-card fade-in">
+                    <div class="education-icon">&#127760;</div>
+                    <h3>CCNA v7: Introduction to Networks</h3>
+                    <p class="institution">Cisco Networking Academy</p>
+                    <p class="period">Completed</p>
+                </div>
+            </div>
+        </div>
+    </section>
+ 
+    <!-- CONTACT -->
+    <section id="contacto">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <h2 class="section-title">Contact</h2>
+                <p class="section-subtitle">Let's talk about your project</p>
+                <div class="section-line"></div>
+            </div>
+            <div class="contact-grid fade-in">
+                <div class="contact-card">
+                    <div class="contact-icon">&#128231;</div>
+                    <h4>Email</h4>
+                    <a href="mailto:camilo052110@gmail.com">camilo052110@gmail.com</a>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">&#128205;</div>
+                    <h4>Location</h4>
+                    <p>Itagüí, Antioquia, Colombia</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">&#128100;</div>
+                    <h4>Availability</h4>
+                    <p>Freelance &amp; Full-time · Remote</p>
+                </div>
+            </div>
+            <div class="social-links fade-in">
+                <a href="https://github.com/21Miloo" target="_blank" class="social-link" title="GitHub">&#128187;</a>
+                <a href="https://www.linkedin.com/in/camilo-lopez-castrillon-39066925b/" target="_blank" class="social-link" title="LinkedIn">&#128101;</a>
+            </div>
+        </div>
+    </section>
+ 
+    <!-- FOOTER -->
+    <footer>
+        <p><span>&copy; 2026</span> Camilo Lopez &mdash; Built with curiosity and coffee.</p>
+    </footer>
+ 
+    <script src="script.js"></script>
+ 
+</body>
+</html>
