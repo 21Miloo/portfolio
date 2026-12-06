@@ -516,6 +516,46 @@ section {
     background: linear-gradient(135deg, rgba(96,165,250,0.05), rgba(167,139,250,0.05));
 }
 
+/* Un screenshot real dentro de la caja de imagen. Los de celular son
+   verticales y la caja es horizontal, asi que se ancla arriba: el recorte
+   superior de la pantalla es lo que mejor se lee a 180px de alto. */
+.project-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+}
+
+/* Un banner horizontal ya viene compuesto: anclarlo arriba le corta los pies
+   a los telefonos. Este se centra. */
+.project-img img.banner { object-position: center; }
+
+/* Tira de capturas verticales para proyectos moviles. Muestra de un vistazo
+   que la app tiene varias pantallas, sin lightbox ni JS extra. */
+.project-shots {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.project-shots img {
+    flex: 1 1 0;
+    min-width: 0;
+    aspect-ratio: 9 / 19.5;
+    object-fit: cover;
+    object-position: top center;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    display: block;
+    transition: border-color 0.3s, transform 0.3s;
+}
+
+.project-shots img:hover {
+    border-color: var(--border-accent);
+    transform: translateY(-2px);
+}
+
 .project-info {
     padding: 1.5rem;
 }
@@ -816,4 +856,184 @@ footer span {
     .btn:hover {
         transform: none;
     }
+}
+
+/* ===== FEATURED PROJECT (Barbatus) ===== */
+/* Ocupa todo el ancho de la grilla: video a la izquierda, texto a la derecha. */
+.project-card.featured {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+}
+
+.project-card.featured .project-img {
+    height: 100%;
+    min-height: 260px;
+    border-bottom: none;
+    border-right: 1px solid var(--border);
+    background: #5c1a24;
+}
+
+.project-img video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.project-card.featured .project-img::after { display: none; }
+
+.project-badge {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--accent-secondary);
+    border: 1px solid rgba(167, 139, 250, 0.3);
+    border-radius: 4px;
+    padding: 0.1rem 0.5rem;
+    margin-bottom: 0.6rem;
+}
+
+@media (max-width: 860px) {
+    .project-card.featured { grid-template-columns: 1fr; }
+    .project-card.featured .project-img {
+        aspect-ratio: 1 / 1;
+        min-height: 0;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+}
+
+/* ===== CASE STUDY PAGE ===== */
+.case { padding-top: 64px; }
+.case section { padding: 3.5rem 2rem; }
+.case-hero { padding-top: 4rem !important; }
+
+.case-kicker {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+}
+
+.case-hero h1 {
+    font-size: clamp(2.4rem, 6vw, 3.6rem);
+    letter-spacing: -1.5px;
+    line-height: 1.05;
+    margin-bottom: 1rem;
+}
+
+.case-lead {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    max-width: 720px;
+    margin-bottom: 2rem;
+}
+
+.case-video {
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    aspect-ratio: 16 / 9;
+    background: #5c1a24;
+    margin-bottom: 1.5rem;
+}
+
+.case-video video { width: 100%; height: 100%; display: block; }
+
+/* Los casos sin video abren con un banner 16:9 en la misma caja. Cubre todo,
+   asi que el color de fondo de .case-video no llega a verse. */
+.case-video img { width: 100%; height: 100%; display: block; object-fit: cover; }
+
+.case-tech { margin-top: 0; }
+
+.case-text { max-width: 760px; }
+
+.case-text h2 {
+    font-size: 1.6rem;
+    letter-spacing: -0.5px;
+    margin-bottom: 1rem;
+}
+
+.case-text h3 {
+    font-size: 1.05rem;
+    margin: 1.75rem 0 0.4rem;
+    color: var(--text);
+}
+
+.case-text p {
+    color: var(--text-secondary);
+    margin-bottom: 0.75rem;
+}
+
+.case-text code {
+    font-family: var(--mono);
+    font-size: 0.85em;
+    color: var(--accent);
+    background: var(--accent-glow);
+    padding: 0.05rem 0.35rem;
+    border-radius: 4px;
+}
+
+.case-roles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.case-roles > div {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 1.25rem;
+}
+
+.case-roles h3 { margin-top: 0; color: var(--accent); }
+.case-roles p { font-size: 0.9rem; margin: 0; }
+
+.case-shots {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-top: 1rem;
+}
+
+@media (max-width: 700px) {
+    .case-shots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.case-shots figure { margin: 0; }
+
+.case-shots img {
+    width: 100%;
+    aspect-ratio: 1080 / 2400;
+    object-fit: cover;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    display: block;
+}
+
+.case-shots figcaption {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-align: center;
+    margin-top: 0.5rem;
+}
+
+.case-back { margin-top: 2rem; }
+
+/* Diagramas (docextract): se ven completos, sin recorte. */
+.project-img-diagram { background: #121212; }
+.project-img-diagram img { object-fit: contain; object-position: center; padding: 0.75rem; box-sizing: border-box; }
+
+/* Capturas horizontales (juego): misma tira, otra proporcion. */
+.project-shots-wide img { aspect-ratio: 16 / 9; object-position: center; }
+
+.project-info p code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85em;
+    color: var(--accent);
 }

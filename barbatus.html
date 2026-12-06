@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barbatus &mdash; Case study | Camilo Lopez</title>
+    <meta name="description" content="Barbatus: a barbershop and at-home barber booking app for Medellín, built with React Native, Expo and Supabase. Case study by Camilo Lopez.">
+    <meta name="author" content="Camilo Lopez">
+    <meta name="theme-color" content="#0a0e17">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Barbatus &mdash; Case study">
+    <meta property="og:description" content="Barbershop and at-home barber booking for Medellín. React Native, Expo, Supabase, PostgreSQL.">
+    <meta property="og:image" content="images/barbatus/og.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0e17'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='34' fill='%2360a5fa'%3Ec_%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <canvas id="starfield"></canvas>
+
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">camilo<span class="blink">_</span></a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html#proyectos">&larr; Projects</a></li>
+                <li><a href="#decisions">Engineering</a></li>
+                <li><a href="#screens">Screens</a></li>
+                <li><a href="index.html#contacto">Contact</a></li>
+            </ul>
+            <button type="button" class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <main class="case">
+        <section class="case-hero">
+            <div class="section-container">
+                <p class="case-kicker">Case study &middot; Android app &middot; 2026</p>
+                <h1>Barbatus</h1>
+                <p class="case-lead">Book a barbershop near you, or a barber who comes to your home. Built for Medellín, where most barbershops still take bookings over WhatsApp and a lot of good barbers work independently.</p>
+                <div class="case-video" id="video">
+                    <video src="images/barbatus/promo.mp4" poster="images/barbatus/promo.jpg" controls playsinline preload="none"></video>
+                </div>
+                <div class="project-tech case-tech">
+                    <span>React Native</span>
+                    <span>Expo</span>
+                    <span>TypeScript</span>
+                    <span>Supabase</span>
+                    <span>PostgreSQL</span>
+                    <span>PostGIS</span>
+                    <span>TanStack Query</span>
+                    <span>Push (FCM)</span>
+                    <span>Remotion</span>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="section-container case-text">
+                <h2>One app, three roles</h2>
+                <p>The same account can be a customer, a barbershop owner and a barber at once, because in real life they overlap: an owner cuts hair, and a barber books his own haircut somewhere else.</p>
+                <div class="case-roles">
+                    <div>
+                        <h3>Customer</h3>
+                        <p>Finds barbershops nearby with photos, prices and reviews, picks a service, a barber and a time, and gets reminders. Can also book an independent barber to come home and follow the visit step by step.</p>
+                    </div>
+                    <div>
+                        <h3>Owner</h3>
+                        <p>Publishes the barbershop with a guided form, sets opening hours and services, and runs the day from an agenda: today&rsquo;s bookings, walk-ins added by hand, and who showed up.</p>
+                    </div>
+                    <div>
+                        <h3>Barber</h3>
+                        <p>Links his account to the shop with a code, manages his own hours and time off without asking the owner, posts his work, and can offer home visits in the municipalities he covers.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="decisions">
+            <div class="section-container case-text">
+                <h2>Engineering decisions</h2>
+
+                <h3>Double bookings are impossible, not just unlikely</h3>
+                <p>Two people tapping the same 3:00 p.m. slot at the same moment is a real race. Instead of checking in the app and hoping, the bookings table has a PostgreSQL <code>exclusion constraint</code> over <code>tstzrange(starts_at, ends_at)</code> per barber. The database rejects the second booking, and the function turns that error into a clear message: &ldquo;that time was just taken&rdquo;.</p>
+
+                <h3>Times live in the barbershop&rsquo;s time zone</h3>
+                <p>Available slots and &ldquo;open now&rdquo; are computed on the server in the barbershop&rsquo;s own time zone, never the phone&rsquo;s. A customer travelling, or a phone with the wrong clock, still sees the shop&rsquo;s real hours. I tested it by switching the emulator to Tokyo time.</p>
+
+                <h3>Security in the database, not in the screens</h3>
+                <p>Every table has row-level security, and anything that touches more than one table (creating a booking, linking a barber, deleting an account) is a single Postgres function that checks permissions and runs in one transaction. The app never holds a secret key, so a modified app can&rsquo;t do anything the user couldn&rsquo;t already do.</p>
+
+                <h3>Notifications fire from the data</h3>
+                <p>Push notifications (&ldquo;new booking&rdquo;, &ldquo;your barber is on the way&rdquo;, &ldquo;he arrived&rdquo;) are sent by database triggers through <code>pg_net</code> to Expo&rsquo;s push service. Whatever changes a booking&rsquo;s status &mdash; the app, the admin panel or a script &mdash; the notification goes out, and the message says who did it.</p>
+
+                <h3>Nearby search with PostGIS</h3>
+                <p>Barbershops are stored as geography points with a GiST index, and search, &ldquo;open now&rdquo; and distance sorting happen in one query. Home-service coverage is by municipality (Medellín, Itagüí, Envigado&hellip;), and whatever the barber types is normalized against a fixed list, so &ldquo;itagui&rdquo; and &ldquo;Itagüí&rdquo; are the same place.</p>
+
+                <h3>Ready for the Play Store rules</h3>
+                <p>Because barbers can post photos, the app has reporting, blocking and automatic hiding after three reports, plus account deletion from inside the app &mdash; all requirements for apps with user content.</p>
+            </div>
+        </section>
+
+        <section id="screens">
+            <div class="section-container">
+                <div class="case-text"><h2>Screens</h2></div>
+                <div class="case-shots">
+                    <figure><img src="images/barbatus/explorar.jpg" alt="Explore: barbershops near you" loading="lazy"><figcaption>Explore</figcaption></figure>
+                    <figure><img src="images/barbatus/barberia.jpg" alt="Barbershop detail with photos, services and reviews" loading="lazy"><figcaption>Barbershop</figcaption></figure>
+                    <figure><img src="images/barbatus/reserva.jpg" alt="Booking: barber, day and time" loading="lazy"><figcaption>Booking</figcaption></figure>
+                    <figure><img src="images/barbatus/domicilio.jpg" alt="At-home barbers who cover your municipality" loading="lazy"><figcaption>At-home barbers</figcaption></figure>
+                    <figure><img src="images/barbatus/barbero.jpg" alt="Independent barber profile with his work" loading="lazy"><figcaption>Barber profile</figcaption></figure>
+                    <figure><img src="images/barbatus/seguimiento.jpg" alt="Home visit tracking: the barber is on the way" loading="lazy"><figcaption>Visit tracking</figcaption></figure>
+                    <figure><img src="images/barbatus/dueno.jpg" alt="Owner dashboard: today's bookings and expected revenue" loading="lazy"><figcaption>Owner dashboard</figcaption></figure>
+                    <figure><img src="images/barbatus/agenda.jpg" alt="Owner agenda for the day" loading="lazy"><figcaption>Owner agenda</figcaption></figure>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="section-container case-text">
+                <h2>Brand and launch material</h2>
+                <p>I also designed the identity: a lowercase &ldquo;b&rdquo; with one diagonal cut, the barber-pole stripe reduced to a single razor line, in oxblood and cream. The logo is generated from code (the font&rsquo;s glyph minus a polygon), so the app icons, the LinkedIn images and the promo video all come from the same source. The promo was made with Remotion from real screen recordings of the release build.</p>
+                <p class="case-back"><a class="btn btn-outline" href="index.html#proyectos">&larr; Back to projects</a></p>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

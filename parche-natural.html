@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parche Natural &mdash; Case study | Camilo Lopez</title>
+    <meta name="description" content="Parche Natural: an app for finding charcos, waterfalls and rivers across Colombia, built with React Native, Expo and Supabase. Case study by Camilo Lopez.">
+    <meta name="author" content="Camilo Lopez">
+    <meta name="theme-color" content="#0a0e17">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Parche Natural &mdash; Case study">
+    <meta property="og:description" content="Finding charcos, waterfalls and rivers across Colombia &mdash; including the last few kilometres no map has. React Native, Expo, Supabase, PostgreSQL.">
+    <meta property="og:image" content="images/parche-natural/og.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0e17'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='34' fill='%2360a5fa'%3Ec_%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <canvas id="starfield"></canvas>
+
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">camilo<span class="blink">_</span></a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html#proyectos">&larr; Projects</a></li>
+                <li><a href="#decisions">Engineering</a></li>
+                <li><a href="#screens">Screens</a></li>
+                <li><a href="index.html#contacto">Contact</a></li>
+            </ul>
+            <button type="button" class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <main class="case">
+        <section class="case-hero">
+            <div class="section-container">
+                <p class="case-kicker">Case study &middot; Android app &middot; 2026</p>
+                <h1>Parche Natural</h1>
+                <p class="case-lead">An app for finding charcos, waterfalls, rivers and hot springs across Colombia &mdash; including the part no map has: the last few kilometres, which are usually unsigned dirt road.</p>
+                <div class="case-video">
+                    <img src="images/parche-natural/hero.jpg" alt="Three Parche Natural screens: the place of the day, a place detail, and the form for publishing a new place">
+                </div>
+                <div class="project-tech case-tech">
+                    <span>React Native</span>
+                    <span>Expo</span>
+                    <span>TypeScript</span>
+                    <span>Expo Router</span>
+                    <span>Supabase</span>
+                    <span>PostgreSQL</span>
+                    <span>Row-level security</span>
+                    <span>GitHub Actions</span>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="section-container case-text">
+                <h2>The problem is the last kilometre</h2>
+                <p>Colombia&rsquo;s best swimming holes are not tourist attractions. They don&rsquo;t have a website, an address or a sign on the road. People find them in a TikTok video, and then the comments fill up with the same question: <em>how do I actually get there?</em></p>
+                <p>A map answers that only halfway. It will drop you on a road near the place. What it won&rsquo;t tell you is which unmarked turn to take, which gate to walk through, which shop to ask at, or where you can leave the car. That gap is what the app is for &mdash; and it is also the part that can&rsquo;t be scraped from anywhere, because it only exists in the heads of people who have been there.</p>
+            </div>
+        </section>
+
+        <section id="decisions">
+            <div class="section-container case-text">
+                <h2>Engineering decisions</h2>
+
+                <h3>An empty field beats a confident guess</h3>
+                <p>Places carry a <code>como_llegar</code> field for those written directions, next to <code>mejor_epoca</code> and <code>acceso</code>. The rule I set for myself is that it is never filled in from inference. If I could not verify the directions with someone who had been there, the field stays empty and the app says so in plain words rather than hiding it: <em>nobody has written the directions for this place yet &mdash; the map gets you close, but find out about the last stretch before you leave.</em></p>
+                <p>That asymmetry is the whole reason for the rule. A missing description is a mild disappointment. Wrong directions down a dirt road don&rsquo;t annoy someone, they strand them somewhere unlit with no signal.</p>
+
+                <h3>The database decides what is public, not the screens</h3>
+                <p>Row-level security is the boundary, so a modified client can&rsquo;t reach past it. Reading the API anonymously returns places and reviews &mdash; those are meant to be public &mdash; while favourites, reports and push tokens come back empty. The app never holds a privileged key. Account deletion is a single Postgres function that cleans everything up in one transaction, which Google Play requires of any app with user accounts.</p>
+
+                <h3>A free database that falls asleep</h3>
+                <p>Supabase pauses free projects after a week of inactivity. That is what once left the app showing no places at all: the project was asleep, its subdomain didn&rsquo;t even resolve, and nothing on screen said so &mdash; it just looked empty, which is the worst possible failure for a discovery app.</p>
+                <p>A GitHub Actions job now makes one request a day against the REST API, the same read the app does when it opens. It fails loudly on any non-200, so it doubles as a daily health check and emails me when the backend is down. Worth being honest about the limit: Supabase documents the one-week window but never defines what counts as activity, so this is a free, reasonable bet rather than a guarantee.</p>
+                <p>It also hid a trap worth knowing: <strong>scheduled workflows only ever run on a repository&rsquo;s default branch.</strong> All the work happens on <code>master</code> while the default is <code>main</code>, so the cron I had just written would have sat there silently never firing.</p>
+
+                <h3>A bug that is invisible in the code</h3>
+                <p>Every dark translucent layer over a photo was rendering as nothing at all. No pill behind the category badge, no circle behind the back arrow or the heart &mdash; white icons floating on whatever the photograph happened to have underneath, which on a bright charco at midday is white sky.</p>
+                <p>The markup was correct and the layer order was correct. The compiler was the problem: Tailwind 4 emits <code>bg-black/40</code> as <code>color-mix(in srgb, #000 40%, transparent)</code>, and React Native has no <code>color-mix()</code>, so it discards the declaration and the background silently resolves to nothing. It is a disagreement between what the CSS toolchain produces and what the renderer understands, and it is still open upstream with no fixed release.</p>
+                <p>So the fix could not be local. All 29 uses of an opacity suffix across 11 files became purpose-named utilities that emit a literal <code>rgba()</code> &mdash; <code>bg-scrim</code>, <code>bg-telon</code>, <code>bg-vidrio</code> &mdash; named for the job each layer does rather than the colour it happens to be, so the next change of tone is one line instead of eleven files. I only found it by screenshotting a release build on a device. No amount of reading the source would have shown it.</p>
+
+                <h3>The gradient that only worked because it was invisible</h3>
+                <p>The dark veil behind the home screen&rsquo;s headline was six stacked black views at 20% opacity, faking a gradient to avoid adding a native dependency for one visual effect. The trick had never actually worked: all six used the opacity syntax above, so none of them had ever painted. Fixing the first bug made all six appear at once, with hard horizontal edges across the middle of the photo &mdash; it didn&rsquo;t read as a gradient, it read as a rendering fault, on the screen that opens the app.</p>
+                <p>It is now one real gradient whose four stops reproduce the curve those six veils would have made superimposed (1 &minus; 0.8<sup>n</sup>): darkening faster near the bottom edge, where the text sits, and leaving the photograph nearly untouched at the top. Same intent, no steps.</p>
+            </div>
+        </section>
+
+        <section id="screens">
+            <div class="section-container">
+                <div class="case-text"><h2>Screens</h2></div>
+                <div class="case-shots">
+                    <figure><img src="images/parche-natural/portada.jpg" alt="Home screen with the place of the day and category filters" loading="lazy"><figcaption>Place of the day</figcaption></figure>
+                    <figure><img src="images/parche-natural/detalle.jpg" alt="Place detail with difficulty, walking time and entry cost" loading="lazy"><figcaption>Place detail</figcaption></figure>
+                    <figure><img src="images/parche-natural/indicaciones.png" alt="The written directions section, showing the empty state when nobody has verified them" loading="lazy"><figcaption>Directions</figcaption></figure>
+                    <figure><img src="images/parche-natural/publicar.png" alt="Form for publishing a new place" loading="lazy"><figcaption>Publishing</figcaption></figure>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="section-container case-text">
+                <h2>The mark</h2>
+                <p>An N for <em>natural</em>, with the charco seen edge-on underneath it &mdash; not an underline, the water itself. Deliberately plain: at 48&nbsp;px on a crowded home screen, detail doesn&rsquo;t survive.</p>
+                <p>Android made the sizing a measurement rather than a matter of taste. In an adaptive icon only the central 66% is guaranteed; everything outside it is cropped by whatever mask the manufacturer uses, and a circular mask is the strictest. The first version overflowed it by four pixels and would have had the ends of the water line bitten off on some phones. Measured pixel by pixel, the mark now reaches 154.3&nbsp;px of the 156.4&nbsp;px safe radius. There is a separate monochrome layer for Android 13 themed icons, which repaint the silhouette in a single colour taken from the wallpaper &mdash; a two-tone mark would have collapsed there, this one doesn&rsquo;t.</p>
+                <p class="case-back"><a class="btn btn-outline" href="index.html#proyectos">&larr; Back to projects</a></p>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
