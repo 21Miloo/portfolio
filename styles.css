@@ -404,7 +404,8 @@ section {
 
 .skills-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+    /* 300px: seis categorias quedan en dos filas de tres en escritorio */
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
     gap: 1.25rem;
 }
 
@@ -895,7 +896,9 @@ footer span {
 }
 
 @media (max-width: 860px) {
-    .project-card.featured { grid-template-columns: 1fr; }
+    /* minmax(0, 1fr) y no 1fr: con 1fr la columna crece hasta el ancho minimo
+       de su contenido (video + tira de capturas) y la tarjeta se desborda. */
+    .project-card.featured { grid-template-columns: minmax(0, 1fr); }
     .project-card.featured .project-img {
         aspect-ratio: 1 / 1;
         min-height: 0;
