@@ -649,6 +649,124 @@ section {
     font-weight: 500;
 }
 
+.edu-local {
+    font-weight: 400;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.languages {
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-top: 2rem;
+}
+
+.languages-label {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-right: 0.6rem;
+}
+
+/* ===== ABOUT INTRO ===== */
+.about-intro {
+    max-width: 760px;
+    margin: 0 auto 2.5rem;
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+/* ===== EXPERIENCE ===== */
+/* Linea de tiempo vertical: un punto por trabajo, el mas reciente arriba. */
+#experiencia {
+    border-top: 1px solid var(--border);
+}
+
+.experience-list {
+    list-style: none;
+    max-width: 820px;
+    margin: 0 auto;
+    position: relative;
+    padding-left: 1.75rem;
+    border-left: 1px solid var(--border-accent);
+}
+
+.experience-item {
+    position: relative;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem 1.75rem;
+    margin-bottom: 1.25rem;
+    transition: border-color 0.3s;
+}
+
+.experience-item:last-child { margin-bottom: 0; }
+
+.experience-item:hover { border-color: var(--border-accent); }
+
+.experience-item::before {
+    content: '';
+    position: absolute;
+    left: calc(-1.75rem - 6px);
+    top: 1.85rem;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--bg-deep);
+    border: 2px solid var(--accent);
+}
+
+.experience-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem 1rem;
+    flex-wrap: wrap;
+}
+
+.experience-head h3 {
+    font-size: 1.05rem;
+    color: var(--text);
+}
+
+.experience-type {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--accent-secondary);
+    border: 1px solid rgba(167, 139, 250, 0.3);
+    border-radius: 4px;
+    padding: 0.05rem 0.45rem;
+    margin-left: 0.4rem;
+    vertical-align: middle;
+}
+
+.experience-period {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--accent);
+    white-space: nowrap;
+}
+
+.experience-org {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin: 0.2rem 0 0.6rem;
+}
+
+.experience-item > p:last-child {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.7;
+}
+
 /* ===== CONTACT ===== */
 #contacto {
     border-top: 1px solid var(--border);
