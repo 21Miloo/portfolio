@@ -244,8 +244,8 @@
                     </div>
                     <div class="project-info">
                         <span class="project-badge">Featured</span>
-                        <h3>Barbatus &mdash; Android app</h3>
-                        <p>Book a barbershop near you, or a barber who comes to your home, in Medellín. Customers, shop owners and barbers share one app: owners run the day&rsquo;s agenda and barbers manage their own hours. Double bookings are impossible at the database level &mdash; a Postgres exclusion constraint rejects overlapping times even when two people tap the same slot at once. Slots are computed in the shop&rsquo;s time zone, and push notifications fire from database triggers.</p>
+                        <h3>Barbatus &mdash; Booking backend + Android app</h3>
+                        <p>Book a barbershop near you, or a barber who comes to your home, in Medellín. The hard part lives in Postgres: an exclusion constraint makes double bookings impossible even when two people tap the same slot at once, slots are computed in the shop&rsquo;s time zone, row-level security guards every table, and push notifications fire from database triggers. Customers, shop owners and barbers share one React Native app on top.</p>
                         <div class="project-shots">
                             <img src="images/barbatus/explorar.jpg" alt="Explore: barbershops near you" loading="lazy">
                             <img src="images/barbatus/reserva.jpg" alt="Booking a barber and time" loading="lazy">
@@ -253,12 +253,12 @@
                             <img src="images/barbatus/agenda.jpg" alt="Owner agenda" loading="lazy">
                         </div>
                         <div class="project-tech">
-                            <span>React Native</span>
-                            <span>Expo</span>
-                            <span>TypeScript</span>
-                            <span>Supabase</span>
                             <span>PostgreSQL</span>
                             <span>PostGIS</span>
+                            <span>Supabase</span>
+                            <span>TypeScript</span>
+                            <span>React Native</span>
+                            <span>Expo</span>
                         </div>
                         <div class="project-links">
                             <a href="barbatus.html">&#128196; Case study</a>
@@ -267,40 +267,13 @@
                     </div>
                 </div>
 
-                <div class="project-card fade-in">
-                    <div class="project-img">
-                        <img class="banner" src="images/parche-natural/hero.jpg" alt="Three Parche Natural screens: the place of the day, a place detail, and the form for publishing a new place" loading="lazy">
-                    </div>
+                <div class="project-card featured featured-reverse fade-in">
+                    <a class="project-img project-img-diagram diagram-link" href="images/docextract/architecture.svg" target="_blank" rel="noopener" title="Open the full diagram">
+                        <img src="images/docextract/architecture.svg" alt="docextract architecture: a small model classifies the document, a larger one extracts the fields, then tested code normalizes and validates them and an eval compares against ground truth">
+                        <span class="diagram-hint">View full diagram &#8599;</span>
+                    </a>
                     <div class="project-info">
-                        <h3>Parche Natural &mdash; Android app</h3>
-                        <p>An app for finding charcos, waterfalls and rivers across Colombia. What makes it useful is the part no map has: written directions for the last few kilometres, which are usually unsigned dirt road. I left that field empty on every place I could not verify rather than fill it with guesses &mdash; wrong directions there don't annoy a user, they get someone lost after dark. On the backend: Postgres with row-level security, auth, image uploads, and a scheduled job that keeps the free-tier project from being paused.</p>
-                        <div class="project-shots">
-                            <img src="images/parche-natural/detalle.jpg" alt="Place detail screen" loading="lazy">
-                            <img src="images/parche-natural/indicaciones.png" alt="Place detail scrolled to the written directions section, showing the empty state when nobody has verified them yet" loading="lazy">
-                            <img src="images/parche-natural/publicar.png" alt="Form for publishing a new place" loading="lazy">
-                        </div>
-                        <div class="project-tech">
-                            <span>React Native</span>
-                            <span>Expo</span>
-                            <span>TypeScript</span>
-                            <span>Supabase</span>
-                            <span>PostgreSQL</span>
-                            <span>GitHub Actions</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="parche-natural.html">&#128196; Case study</a>
-                            <!-- El repo es privado. Cuando lo hagas publico, descomenta este enlace:
-                            <a href="https://github.com/21Esteban/parche-natural" target="_blank" rel="noopener noreferrer">&#128279; GitHub</a>
-                            -->
-                        </div>
-                    </div>
-                </div>
- 
-                <div class="project-card fade-in">
-                    <div class="project-img project-img-diagram">
-                        <img src="images/docextract/architecture.svg" alt="docextract architecture: classify, extract, normalize, validate and evaluate">
-                    </div>
-                    <div class="project-info">
+                        <span class="project-badge">AI engineering</span>
                         <h3>docextract &mdash; Document extraction with LLMs</h3>
                         <p>Classifies PDFs and images (invoices, receipts&hellip;) and extracts validated, structured data with Claude &mdash; then measures how well it did against ground truth. The model reads; tested code normalizes ids, currencies and rounding, and business rules flag totals that don't add up. A small model classifies from the first pages only, the cache is keyed on file, model and prompt, and <code>npm run eval</code> reports accuracy per field, tokens, cost and latency. Tests run against a fake LLM client, with no API key.</p>
                         <div class="project-tech">
@@ -312,10 +285,41 @@
                         </div>
                         <div class="project-links">
                             <a href="https://github.com/21Miloo/docextract" target="_blank" rel="noopener noreferrer">&#128279; GitHub</a>
+                            <a href="images/docextract/architecture.svg" target="_blank" rel="noopener">&#128506; Architecture</a>
+                            <a href="images/docextract/pipeline-flow.svg" target="_blank" rel="noopener">&#128506; Pipeline flow</a>
                         </div>
                     </div>
                 </div>
 
+                <div class="project-card fade-in">
+                    <div class="project-img">
+                        <img class="banner" src="images/parche-natural/hero.jpg" alt="Three Parche Natural screens: the place of the day, a place detail, and the form for publishing a new place" loading="lazy">
+                    </div>
+                    <div class="project-info">
+                        <h3>Parche Natural &mdash; Supabase backend + Android app</h3>
+                        <p>Find charcos, waterfalls and rivers across Colombia. Backend on Supabase: Postgres with row-level security, auth, image uploads, and a scheduled job that keeps the free-tier project from being paused. What makes it useful is the part no map has: written directions for the last few kilometres of unsigned dirt road. I left that field empty on every place I could not verify rather than guess &mdash; wrong directions there don't annoy a user, they get someone lost after dark.</p>
+                        <div class="project-shots">
+                            <img src="images/parche-natural/detalle.jpg" alt="Place detail screen" loading="lazy">
+                            <img src="images/parche-natural/indicaciones.png" alt="Place detail scrolled to the written directions section, showing the empty state when nobody has verified them yet" loading="lazy">
+                            <img src="images/parche-natural/publicar.png" alt="Form for publishing a new place" loading="lazy">
+                        </div>
+                        <div class="project-tech">
+                            <span>PostgreSQL</span>
+                            <span>Supabase</span>
+                            <span>GitHub Actions</span>
+                            <span>TypeScript</span>
+                            <span>React Native</span>
+                            <span>Expo</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="parche-natural.html">&#128196; Case study</a>
+                            <!-- El repo es privado. Cuando lo hagas publico, descomenta este enlace:
+                            <a href="https://github.com/21Esteban/parche-natural" target="_blank" rel="noopener noreferrer">&#128279; GitHub</a>
+                            -->
+                        </div>
+                    </div>
+                </div>
+ 
                 <div class="project-card fade-in">
                     <div class="project-img">
                         <img src="images/libertad1/orbita.jpg" alt="Level 2: the ship orbiting Earth while defending the satellite">
