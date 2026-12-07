@@ -245,37 +245,17 @@ button:focus-visible {
 
 .hero-image { flex-shrink: 0; }
 
-.avatar-placeholder {
-    width: 280px;
-    height: 280px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 4.5rem;
-    color: var(--bg-deep);
-    font-weight: 800;
-    border: 3px solid rgba(96, 165, 250, 0.3);
-    box-shadow: var(--shadow-glow), 0 0 60px rgba(96, 165, 250, 0.08);
-    position: relative;
-}
-
-.avatar-placeholder::after {
-    content: '';
-    position: absolute;
-    inset: -8px;
-    border-radius: 50%;
-    border: 1px solid rgba(96, 165, 250, 0.1);
-}
-
 .hero-avatar {
+    display: block;
     width: 280px;
     height: 280px;
     border-radius: 50%;
     object-fit: cover;
     border: 3px solid rgba(96, 165, 250, 0.3);
-    box-shadow: var(--shadow-glow);
+    box-shadow: var(--shadow-glow), 0 0 60px rgba(96, 165, 250, 0.08);
+    /* Anillo exterior fino, como el que tenia el avatar de iniciales */
+    outline: 1px solid rgba(96, 165, 250, 0.1);
+    outline-offset: 5px;
 }
 
 /* ===== SECTIONS ===== */
@@ -784,11 +764,9 @@ footer span {
 
     .hero-buttons { justify-content: center; }
 
-    .avatar-placeholder,
     .hero-avatar {
         width: 200px;
         height: 200px;
-        font-size: 3.5rem;
     }
 
     .nav-links {
