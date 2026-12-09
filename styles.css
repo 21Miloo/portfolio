@@ -353,30 +353,6 @@ section {
     line-height: 1.7;
 }
 
-/* ===== INTERESTS BAR ===== */
-.interests-bar {
-    display: flex;
-    justify-content: center;
-    gap: 2.5rem;
-    flex-wrap: wrap;
-    padding: 2.5rem 0;
-    margin-top: 2.5rem;
-    border-top: 1px solid var(--border);
-}
-
-.interest-item {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    color: var(--text-muted);
-    font-size: 0.9rem;
-    font-weight: 500;
-}
-
-.interest-item span:first-child {
-    font-size: 1.3rem;
-}
-
 /* ===== SKILLS ===== */
 #habilidades {
     border-top: 1px solid var(--border);
@@ -906,8 +882,6 @@ footer span {
 
     .projects-grid,
     .traits-grid { grid-template-columns: 1fr; }
-
-    .interests-bar { gap: 1.5rem; }
 }
 
 /* ===== ANIMATIONS ===== */
