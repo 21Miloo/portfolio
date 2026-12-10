@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barbatus &mdash; Caso de estudio | Camilo Lopez</title>
+    <meta name="description" content="Barbatus: app para reservar barberías y barberos a domicilio en Medellín, hecha con React Native, Expo y Supabase. Caso de estudio de Camilo Lopez.">
+    <meta name="author" content="Camilo Lopez">
+    <meta name="theme-color" content="#0a0e17">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Barbatus &mdash; Caso de estudio">
+    <meta property="og:description" content="Reservas de barberías y barberos a domicilio en Medellín. React Native, Expo, Supabase, PostgreSQL.">
+    <meta property="og:url" content="https://21miloo.github.io/portfolio/es/barbatus.html">
+    <meta property="og:image" content="https://21miloo.github.io/portfolio/images/barbatus/og.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="alternate" hreflang="en" href="https://21miloo.github.io/portfolio/barbatus.html">
+    <link rel="alternate" hreflang="es" href="https://21miloo.github.io/portfolio/es/barbatus.html">
+    <link rel="alternate" hreflang="x-default" href="https://21miloo.github.io/portfolio/barbatus.html">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0e17'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='34' fill='%2360a5fa'%3Ec_%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+    <canvas id="starfield"></canvas>
+
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">camilo<span class="blink">_</span></a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html#proyectos">&larr; Proyectos</a></li>
+                <li><a href="#decisions">Ingeniería</a></li>
+                <li><a href="#screens">Pantallas</a></li>
+                <li><a href="index.html#contacto">Contacto</a></li>
+                <li><a class="lang-switch" href="../barbatus.html" hreflang="en" lang="en" aria-label="View in English">EN</a></li>
+            </ul>
+            <button type="button" class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <main class="case">
+        <section class="case-hero">
+            <div class="section-container">
+                <p class="case-kicker">Caso de estudio &middot; App Android &middot; 2026</p>
+                <h1>Barbatus</h1>
+                <p class="case-lead">Reserva una barbería cerca de ti, o un barbero que va a tu casa. Hecha para Medellín, donde la mayoría de las barberías todavía agendan por WhatsApp y muchos buenos barberos trabajan por su cuenta.</p>
+                <div class="case-video" id="video">
+                    <video src="../images/barbatus/promo.mp4" poster="../images/barbatus/promo.jpg" controls playsinline preload="none"></video>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="section-container case-text">
+                <h2>Una app, tres roles</h2>
+                <p>Una misma cuenta puede ser cliente, dueño de barbería y barbero a la vez, porque en la vida real se cruzan: un dueño también corta pelo, y un barbero reserva su propio corte en otra barbería.</p>
+                <div class="case-roles">
+                    <div>
+                        <h3>Cliente</h3>
+                        <p>Encuentra barberías cercanas con fotos, precios y reseñas, elige servicio, barbero y hora, y recibe recordatorios. También puede reservar un barbero independiente a domicilio y seguir la visita paso a paso.</p>
+                    </div>
+                    <div>
+                        <h3>Dueño</h3>
+                        <p>Publica la barbería con un formulario guiado, define horarios y servicios, y maneja el día desde una agenda: las reservas de hoy, los clientes sin cita agregados a mano y quién llegó.</p>
+                    </div>
+                    <div>
+                        <h3>Barbero</h3>
+                        <p>Vincula su cuenta a la barbería con un código, maneja sus propios horarios y días libres sin pedirle permiso al dueño, publica sus trabajos y puede ofrecer servicio a domicilio en los municipios que cubre.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="decisions">
+            <div class="section-container case-text">
+                <h2>Decisiones de ingeniería</h2>
+
+                <h3>Las reservas dobles son imposibles, no solo improbables</h3>
+                <p>Que dos personas toquen el mismo turno de las 3:00 p.&nbsp;m. al mismo tiempo es una condición de carrera real. En lugar de revisar en la app y cruzar los dedos, la tabla de reservas tiene una <code>exclusion constraint</code> de PostgreSQL sobre <code>tstzrange(starts_at, ends_at)</code> por barbero. La base de datos rechaza la segunda reserva, y la función convierte ese error en un mensaje claro: &ldquo;ese horario se acaba de ocupar&rdquo;.</p>
+
+                <h3>Los horarios viven en la zona horaria de la barbería</h3>
+                <p>Los turnos disponibles y el &ldquo;abierto ahora&rdquo; se calculan en el servidor con la zona horaria de la barbería, nunca la del celular. Un cliente de viaje, o un celular con la hora mal puesta, sigue viendo el horario real de la barbería. Lo probé poniendo el emulador en la hora de Tokio.</p>
+
+                <h3>La seguridad en la base de datos, no en las pantallas</h3>
+                <p>Cada tabla tiene seguridad a nivel de fila, y todo lo que toca más de una tabla (crear una reserva, vincular un barbero, eliminar una cuenta) es una sola función de Postgres que revisa permisos y corre en una transacción. La app nunca guarda una clave secreta, así que una app modificada no puede hacer nada que el usuario no pudiera hacer ya.</p>
+
+                <h3>Las notificaciones salen de los datos</h3>
+                <p>Las notificaciones push (&ldquo;nueva reserva&rdquo;, &ldquo;tu barbero va en camino&rdquo;, &ldquo;llegó&rdquo;) las envían triggers de la base de datos a través de <code>pg_net</code> al servicio de push de Expo. Sin importar qué cambie el estado de una reserva &mdash; la app, el panel de administración o un script &mdash;, la notificación sale, y el mensaje dice quién lo hizo.</p>
+
+                <h3>Búsqueda por cercanía con PostGIS</h3>
+                <p>Las barberías se guardan como puntos geográficos con un índice GiST, y la búsqueda, el &ldquo;abierto ahora&rdquo; y el orden por distancia salen de una sola consulta. La cobertura a domicilio es por municipio (Medellín, Itagüí, Envigado&hellip;), y lo que escriba el barbero se normaliza contra una lista fija, así que &ldquo;itagui&rdquo; e &ldquo;Itagüí&rdquo; son el mismo lugar.</p>
+
+                <h3>Lista para las reglas de la Play Store</h3>
+                <p>Como los barberos pueden publicar fotos, la app tiene denuncias, bloqueo y ocultamiento automático después de tres denuncias, además de eliminación de la cuenta desde la misma app &mdash; todos requisitos para apps con contenido de usuarios.</p>
+            </div>
+        </section>
+
+        <section id="screens">
+            <div class="section-container">
+                <div class="case-text"><h2>Pantallas</h2></div>
+                <div class="case-shots">
+                    <figure><img src="../images/barbatus/explorar.jpg" alt="Explorar: barberías cerca de ti" loading="lazy"><figcaption>Explorar</figcaption></figure>
+                    <figure><img src="../images/barbatus/barberia.jpg" alt="Detalle de la barbería con fotos, servicios y reseñas" loading="lazy"><figcaption>Barbería</figcaption></figure>
+                    <figure><img src="../images/barbatus/reserva.jpg" alt="Reserva: barbero, día y hora" loading="lazy"><figcaption>Reserva</figcaption></figure>
+                    <figure><img src="../images/barbatus/domicilio.jpg" alt="Barberos a domicilio que cubren tu municipio" loading="lazy"><figcaption>Barberos a domicilio</figcaption></figure>
+                    <figure><img src="../images/barbatus/barbero.jpg" alt="Perfil de un barbero independiente con sus trabajos" loading="lazy"><figcaption>Perfil del barbero</figcaption></figure>
+                    <figure><img src="../images/barbatus/seguimiento.jpg" alt="Seguimiento a domicilio: el barbero va en camino" loading="lazy"><figcaption>Seguimiento</figcaption></figure>
+                    <figure><img src="../images/barbatus/dueno.jpg" alt="Panel del dueño: reservas de hoy e ingresos esperados" loading="lazy"><figcaption>Panel del dueño</figcaption></figure>
+                    <figure><img src="../images/barbatus/agenda.jpg" alt="Agenda del día del dueño" loading="lazy"><figcaption>Agenda del dueño</figcaption></figure>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="section-container case-text">
+                <h2>Marca y material de lanzamiento</h2>
+                <p>También diseñé la identidad: una &ldquo;b&rdquo; minúscula con un corte diagonal, la franja del poste de barbería reducida a una sola línea de navaja, en vinotinto y crema. El logo se genera desde código (el glifo de la fuente menos un polígono), así que los íconos de la app, las imágenes de LinkedIn y el video promocional salen de la misma fuente. El video se hizo con grabaciones reales de pantalla de la versión de producción.</p>
+                <p class="case-back"><a class="btn btn-outline" href="index.html#proyectos">&larr; Volver a proyectos</a></p>
+            </div>
+        </section>
+    </main>
+
+    <script src="../script.js"></script>
+</body>
+</html>

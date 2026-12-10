@@ -80,7 +80,8 @@ function setMenuOpen(open) {
     navLinks.classList.toggle('active', open);
     hamburger.classList.toggle('open', open);
     hamburger.setAttribute('aria-expanded', String(open));
-    hamburger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    const es = document.documentElement.lang === 'es';
+    hamburger.setAttribute('aria-label', open ? (es ? 'Cerrar menú' : 'Close menu') : (es ? 'Abrir menú' : 'Open menu'));
 }
 
 hamburger.addEventListener('click', () => {

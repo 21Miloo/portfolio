@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parche Natural &mdash; Caso de estudio | Camilo Lopez</title>
+    <meta name="description" content="Parche Natural: app para encontrar charcos, cascadas y ríos en Colombia, hecha con React Native, Expo y Supabase. Caso de estudio de Camilo Lopez.">
+    <meta name="author" content="Camilo Lopez">
+    <meta name="theme-color" content="#0a0e17">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Parche Natural &mdash; Caso de estudio">
+    <meta property="og:description" content="Charcos, cascadas y ríos en Colombia &mdash; incluidos los últimos kilómetros que ningún mapa tiene. React Native, Expo, Supabase, PostgreSQL.">
+    <meta property="og:url" content="https://21miloo.github.io/portfolio/es/parche-natural.html">
+    <meta property="og:image" content="https://21miloo.github.io/portfolio/images/parche-natural/og.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="alternate" hreflang="en" href="https://21miloo.github.io/portfolio/parche-natural.html">
+    <link rel="alternate" hreflang="es" href="https://21miloo.github.io/portfolio/es/parche-natural.html">
+    <link rel="alternate" hreflang="x-default" href="https://21miloo.github.io/portfolio/parche-natural.html">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0e17'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='34' fill='%2360a5fa'%3Ec_%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+    <canvas id="starfield"></canvas>
+
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">camilo<span class="blink">_</span></a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html#proyectos">&larr; Proyectos</a></li>
+                <li><a href="#decisions">Ingeniería</a></li>
+                <li><a href="#screens">Pantallas</a></li>
+                <li><a href="index.html#contacto">Contacto</a></li>
+                <li><a class="lang-switch" href="../parche-natural.html" hreflang="en" lang="en" aria-label="View in English">EN</a></li>
+            </ul>
+            <button type="button" class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <main class="case">
+        <section class="case-hero">
+            <div class="section-container">
+                <p class="case-kicker">Caso de estudio &middot; App Android &middot; 2026</p>
+                <h1>Parche Natural</h1>
+                <p class="case-lead">Una app para encontrar charcos, cascadas, ríos y aguas termales en Colombia &mdash; incluida la parte que ningún mapa tiene: los últimos kilómetros, que casi siempre son trocha sin señalizar.</p>
+                <div class="case-video">
+                    <img src="../images/parche-natural/hero.jpg" alt="Tres pantallas de Parche Natural: el lugar del día, el detalle de un lugar y el formulario para publicar un lugar nuevo">
+                </div>
+                <div class="project-tech case-tech">
+                    <span>React Native</span>
+                    <span>Expo</span>
+                    <span>TypeScript</span>
+                    <span>Expo Router</span>
+                    <span>Supabase</span>
+                    <span>PostgreSQL</span>
+                    <span>Seguridad a nivel de fila</span>
+                    <span>GitHub Actions</span>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="section-container case-text">
+                <h2>El problema es el último kilómetro</h2>
+                <p>Los mejores charcos de Colombia no son atracciones turísticas. No tienen página web, ni dirección, ni un letrero en la carretera. La gente los encuentra en un video de TikTok, y después los comentarios se llenan con la misma pregunta: <em>&iquest;y cómo se llega?</em></p>
+                <p>Un mapa responde eso solo a medias. Te deja en una carretera cerca del lugar. Lo que no te dice es en qué desvío sin letrero voltear, por cuál portón entrar, en qué tienda preguntar o dónde dejar el carro. Para ese vacío existe la app &mdash; y también es la parte que no se puede sacar de ningún lado, porque solo existe en la cabeza de la gente que ya fue.</p>
+            </div>
+        </section>
+
+        <section id="decisions">
+            <div class="section-container case-text">
+                <h2>Decisiones de ingeniería</h2>
+
+                <h3>Mejor un campo vacío que una suposición segura</h3>
+                <p>Cada lugar tiene un campo <code>como_llegar</code> para esas indicaciones escritas, junto a <code>mejor_epoca</code> y <code>acceso</code>. La regla que me puse es que nunca se llena a partir de suposiciones. Si no pude verificar las indicaciones con alguien que hubiera ido, el campo queda vacío y la app lo dice con palabras claras en lugar de esconderlo: <em>todavía nadie ha escrito cómo llegar a este lugar &mdash; el mapa te deja cerca, pero averigua el último tramo antes de salir.</em></p>
+                <p>Esa asimetría es toda la razón de la regla. Una descripción que falta es una pequeña decepción. Unas indicaciones equivocadas por una trocha no molestan a alguien: lo dejan varado en un lugar sin luz y sin señal.</p>
+
+                <h3>La base de datos decide qué es público, no las pantallas</h3>
+                <p>La seguridad a nivel de fila es el límite, así que un cliente modificado no puede pasarlo. Al leer la API de forma anónima se obtienen lugares y reseñas &mdash; que son públicos a propósito &mdash;, mientras que favoritos, denuncias y tokens de push vuelven vacíos. La app nunca guarda una clave con privilegios. Eliminar la cuenta es una sola función de Postgres que limpia todo en una transacción, algo que Google Play exige a cualquier app con cuentas de usuario.</p>
+
+                <h3>Una base de datos gratuita que se duerme</h3>
+                <p>Supabase pausa los proyectos gratuitos después de una semana sin actividad. Eso fue lo que una vez dejó la app sin mostrar ningún lugar: el proyecto estaba dormido, su subdominio ni siquiera resolvía y nada en pantalla lo decía &mdash; simplemente se veía vacía, que es la peor falla posible para una app de descubrimiento.</p>
+                <p>Ahora un job de GitHub Actions hace una petición al día a la API REST, la misma lectura que hace la app al abrirse. Falla de forma visible ante cualquier respuesta distinta de 200, así que también sirve como chequeo diario de salud y me avisa por correo cuando el backend está caído. Vale la pena ser honesto sobre el límite: Supabase documenta la ventana de una semana pero nunca define qué cuenta como actividad, así que esto es una apuesta gratuita y razonable, no una garantía.</p>
+                <p>Además escondía una trampa que vale la pena conocer: <strong>los workflows programados solo corren en la rama por defecto del repositorio.</strong> Todo el trabajo ocurre en <code>master</code> mientras la rama por defecto es <code>main</code>, así que el cron que acababa de escribir se habría quedado ahí, en silencio, sin ejecutarse nunca.</p>
+
+                <h3>Un bug que no se ve en el código</h3>
+                <p>Todas las capas oscuras translúcidas sobre una foto se estaban dibujando como nada. Sin la pastilla detrás de la etiqueta de categoría, sin el círculo detrás de la flecha de volver o del corazón &mdash; íconos blancos flotando sobre lo que la foto tuviera debajo, que en un charco soleado al mediodía es cielo blanco.</p>
+                <p>El marcado estaba bien y el orden de las capas también. El problema era el compilador: Tailwind 4 genera <code>bg-black/40</code> como <code>color-mix(in srgb, #000 40%, transparent)</code>, y React Native no tiene <code>color-mix()</code>, así que descarta la declaración y el fondo queda en nada sin avisar. Es un desacuerdo entre lo que produce la cadena de herramientas de CSS y lo que entiende el motor de renderizado, y sigue abierto en el proyecto original sin una versión que lo corrija.</p>
+                <p>Así que la solución no podía ser local. Los 29 usos de un sufijo de opacidad en 11 archivos se convirtieron en utilidades con nombre según su función, que generan un <code>rgba()</code> literal &mdash; <code>bg-scrim</code>, <code>bg-telon</code>, <code>bg-vidrio</code> &mdash;, nombradas por el trabajo que hace cada capa y no por el color que tienen, para que el próximo cambio de tono sea una línea y no once archivos. Solo lo encontré tomando capturas de una versión de producción en un dispositivo. Leer el código, por mucho que lo hubiera leído, no lo habría mostrado.</p>
+
+                <h3>El degradado que solo funcionaba porque era invisible</h3>
+                <p>El velo oscuro detrás del titular de la pantalla de inicio eran seis vistas negras apiladas al 20% de opacidad, que fingían un degradado para no agregar una dependencia nativa por un solo efecto visual. El truco nunca había funcionado de verdad: las seis usaban la sintaxis de opacidad de arriba, así que ninguna se había dibujado nunca. Al corregir el primer bug aparecieron las seis de golpe, con bordes horizontales duros en la mitad de la foto &mdash; no parecía un degradado, parecía un error de renderizado, justo en la pantalla con la que abre la app.</p>
+                <p>Ahora es un solo degradado real cuyos cuatro puntos reproducen la curva que habrían formado esos seis velos superpuestos (1 &minus; 0.8<sup>n</sup>): oscurece más rápido cerca del borde inferior, donde va el texto, y deja la foto casi intacta arriba. La misma intención, sin escalones.</p>
+            </div>
+        </section>
+
+        <section id="screens">
+            <div class="section-container">
+                <div class="case-text"><h2>Pantallas</h2></div>
+                <div class="case-shots">
+                    <figure><img src="../images/parche-natural/portada.jpg" alt="Pantalla de inicio con el lugar del día y filtros por categoría" loading="lazy"><figcaption>Lugar del día</figcaption></figure>
+                    <figure><img src="../images/parche-natural/detalle.jpg" alt="Detalle de un lugar con dificultad, tiempo de caminata y costo de entrada" loading="lazy"><figcaption>Detalle del lugar</figcaption></figure>
+                    <figure><img src="../images/parche-natural/indicaciones.png" alt="La sección de indicaciones escritas, con el estado vacío cuando nadie las ha verificado" loading="lazy"><figcaption>Cómo llegar</figcaption></figure>
+                    <figure><img src="../images/parche-natural/publicar.png" alt="Formulario para publicar un lugar nuevo" loading="lazy"><figcaption>Publicar</figcaption></figure>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="section-container case-text">
+                <h2>El logo</h2>
+                <p>Una N de <em>natural</em>, con el charco visto de perfil debajo &mdash; no es un subrayado, es el agua misma. Simple a propósito: a 48&nbsp;px en una pantalla de inicio llena de íconos, los detalles no sobreviven.</p>
+                <p>Android convirtió el tamaño en una medida y no en una cuestión de gusto. En un ícono adaptativo solo está garantizado el 66% central; todo lo que queda por fuera lo recorta la máscara que use el fabricante, y la circular es la más estricta. La primera versión se salía por cuatro píxeles y en algunos celulares le habría mordido las puntas a la línea del agua. Medido píxel por píxel, el logo ahora llega a 154.3&nbsp;px de los 156.4&nbsp;px del radio seguro. Hay una capa monocromática aparte para los íconos temáticos de Android 13, que repintan la silueta en un solo color tomado del fondo de pantalla &mdash; un logo de dos tonos se habría deshecho ahí, este no.</p>
+                <p class="case-back"><a class="btn btn-outline" href="index.html#proyectos">&larr; Volver a proyectos</a></p>
+            </div>
+        </section>
+    </main>
+
+    <script src="../script.js"></script>
+</body>
+</html>
