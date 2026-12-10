@@ -6,7 +6,7 @@
     <title>Camilo Lopez | Backend & AI Developer</title>
     <meta name="description" content="Camilo Lopez — Backend developer and Electronics Engineering student in Colombia. REST APIs with TypeScript and Node.js, and AI agents on AWS Bedrock. Open to remote work.">
     <meta name="author" content="Camilo Lopez">
-    <meta name="theme-color" content="#0a0e17">
+    <meta name="theme-color" content="#0a0a0a">
 
     <!-- Open Graph / link previews (LinkedIn, WhatsApp, etc.) -->
     <meta property="og:type" content="website">
@@ -20,433 +20,338 @@
     <meta property="og:image:alt" content="Camilo Lopez — Backend & AI Developer, Electronics Engineering student">
     <meta name="twitter:card" content="summary_large_image">
 
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0e17'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='34' fill='%2360a5fa'%3Ec_%3C/text%3E%3C/svg%3E">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='34' fill='%23ededed'%3Ec_%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles-d.css">
 </head>
 <body>
- 
-    <!-- STARFIELD -->
-    <canvas id="starfield"></canvas>
- 
-    <!-- NAV -->
-    <nav id="navbar">
-        <div class="nav-container">
-            <a href="#" class="nav-logo">camilo<span class="blink">_</span></a>
-            <ul class="nav-links" id="navLinks">
-                <li><a href="#hero">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#experiencia">Experience</a></li>
-                <li><a href="#habilidades">Skills</a></li>
-                <li><a href="#proyectos">Projects</a></li>
-                <li><a href="#educacion">Education</a></li>
-                <li><a href="#contacto">Contact</a></li>
-            </ul>
-            <button type="button" class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
-                <span></span>
-                <span></span>
-                <span></span>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- HEADER -->
+    <header class="site-header" id="siteHeader">
+        <div class="wrap header-inner">
+            <a href="#top" class="wordmark">camilo lopez</a>
+            <nav class="site-nav" id="siteNav" aria-label="Main">
+                <a href="#work">Work</a>
+                <a href="#experience">Experience</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+                <a class="nav-cv" href="cv/Camilo-Lopez-CV.pdf" download="Camilo-Lopez-CV.pdf">Download CV</a>
+            </nav>
+            <a class="btn btn-ghost header-cv" href="cv/Camilo-Lopez-CV.pdf" download="Camilo-Lopez-CV.pdf" title="PDF, in Spanish">Download CV</a>
+            <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">
+                <span></span><span></span>
             </button>
         </div>
-    </nav>
- 
-    <!-- HERO -->
-    <section class="hero" id="hero">
-        <div class="hero-content">
-            <div class="hero-text">
-                <span class="hero-tag">// open to work &mdash; backend &amp; AI</span>
-                <h1 class="hero-name">Camilo<br><span class="accent">Lopez</span></h1>
-                <p class="hero-title">Backend &amp; AI Developer &middot; Electronics Engineering student</p>
-                <p class="hero-description">
-                    I build reliable backend systems and intelligent agents. I don't settle for code that "just works" — I need to understand why it works, then make it better.
-                </p>
-                <div class="hero-buttons">
-                    <a href="#proyectos" class="btn btn-primary">View Projects</a>
-                    <a href="#contacto" class="btn btn-outline">Contact Me</a>
-                    <a href="cv/Camilo-Lopez-CV.pdf" class="btn btn-outline" download="Camilo-Lopez-CV.pdf" title="PDF, in Spanish">
-                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
-                        Download CV
+    </header>
+
+    <main id="main">
+
+        <!-- HERO -->
+        <section class="hero" id="top">
+            <div class="wrap hero-grid">
+                <div class="hero-text">
+                    <p class="eyebrow">Backend &amp; AI developer &mdash; Itagüí, Colombia</p>
+                    <h1>APIs, LLM pipelines and the databases underneath them.</h1>
+                    <p class="hero-lead">I'm Camilo, a backend developer and Electronics Engineering student. Open to backend and applied-AI roles, freelance or full-time, remote.</p>
+                    <div class="hero-actions">
+                        <a href="#work" class="btn btn-solid">View work</a>
+                        <a href="mailto:camilo052110@gmail.com" class="btn btn-ghost">camilo052110@gmail.com</a>
+                    </div>
+                </div>
+
+                <a class="pipeline" href="#docextract" aria-label="docextract pipeline, five stages. Go to the project">
+                    <div class="pipeline-head">
+                        <span>docextract / pipeline</span>
+                        <span class="muted">5 stages</span>
+                    </div>
+                    <ol class="pipeline-steps">
+                        <li><span class="step-n">01</span><span class="step-name">Classify</span><span class="step-note">small model &middot; first pages only</span></li>
+                        <li><span class="step-n">02</span><span class="step-name">Extract</span><span class="step-note">larger model &middot; Zod schema</span></li>
+                        <li><span class="step-n">03</span><span class="step-name">Normalize</span><span class="step-note">ids &middot; currency &middot; rounding &middot; dates</span></li>
+                        <li><span class="step-n">04</span><span class="step-name">Validate</span><span class="step-note">subtotal + tax = total</span></li>
+                        <li><span class="step-n">05</span><span class="step-name">Eval</span><span class="step-note">field-by-field diff vs ground truth</span></li>
+                    </ol>
+                </a>
+            </div>
+
+            <ul class="wrap thumbs" aria-label="Projects">
+                <li>
+                    <a href="#barbatus" class="thumb">
+                        <span class="thumb-img"><img src="images/barbatus/portada.jpg" alt=""></span>
+                        <span class="thumb-meta"><span>Barbatus</span><span class="muted">Backend + Android</span></span>
                     </a>
-                </div>
-            </div>
-            <div class="hero-image">
-                <img src="images/camilo.webp" class="hero-avatar" alt="Camilo Lopez" width="280" height="280" fetchpriority="high">
-            </div>
-        </div>
-    </section>
- 
-    <!-- ABOUT -->
-    <section id="about">
-        <div class="section-container">
-            <div class="section-header fade-in">
-                <h2 class="section-title">About Me</h2>
-                <p class="section-subtitle">Backend developer focused on generative AI and agent systems</p>
-                <div class="section-line"></div>
-            </div>
-            <p class="about-intro fade-in">I build APIs, LLM pipelines and cloud integrations with TypeScript, Node.js, NestJS and Python. I've delivered freelance work on a multi-agent document-intelligence POC on AWS Bedrock and backend modules in PHP/CodeIgniter. Before that, ~2 years in telecom technical support (FTTH/HFC, IPTV, VoIP), which gave me a solid networking base (CCNA).</p>
-            <div class="traits-grid">
-
-                <div class="trait-card fade-in">
-                    <div class="trait-icon">&#9881;</div>
-                    <h3>Backend & AI Focus</h3>
-                    <p>I build REST APIs, backend services, and AI agents. My current stack is TypeScript + Node.js on the backend and AWS Bedrock for generative AI integrations.</p>
-                </div>
-
-                <div class="trait-card fade-in">
-                    <div class="trait-icon">&#128295;</div>
-                    <h3>Engineering Mindset</h3>
-                    <p>Electronics engineering student at Universidad de Antioquia. I approach software the same way I approach circuits — from first principles, not just documentation.</p>
-                </div>
- 
-                <div class="trait-card fade-in">
-                    <div class="trait-icon">&#127758;</div>
-                    <h3>Available for Work</h3>
-                    <p>Open to backend or AI-focused roles — freelance or full-time. Based in Colombia and open to remote work. Currently improving my English.</p>
-                </div>
- 
-            </div>
-        </div>
-    </section>
- 
-    <!-- EXPERIENCE -->
-    <section id="experiencia">
-        <div class="section-container">
-            <div class="section-header fade-in">
-                <h2 class="section-title">Experience</h2>
-                <p class="section-subtitle">Where I've worked</p>
-                <div class="section-line"></div>
-            </div>
-            <ol class="experience-list">
-
-                <li class="experience-item fade-in">
-                    <div class="experience-head">
-                        <h3>Backend Developer <span class="experience-type">Freelance</span></h3>
-                        <p class="experience-period">Apr 2026 &ndash; Nov 2026</p>
-                    </div>
-                    <p class="experience-org">Intellygence S.A.S.</p>
-                    <p>Backoffice module (companies, branches, users, auth) in PHP/CodeIgniter; commercial analytics dashboards.</p>
                 </li>
-
-                <li class="experience-item fade-in">
-                    <div class="experience-head">
-                        <h3>AI Developer <span class="experience-type">Freelance</span></h3>
-                        <p class="experience-period">Apr 2026 &ndash; Jul 2026</p>
-                    </div>
-                    <p class="experience-org">Confidential project &middot; financial / compliance</p>
-                    <p>Multi-agent KYC document-intelligence POC with Strands Agents on AWS Bedrock; cross-model validation, Zod schemas, CloudWatch cost monitoring.</p>
+                <li>
+                    <a href="#docextract" class="thumb">
+                        <span class="thumb-img thumb-diagram"><img src="images/docextract/architecture.svg" alt=""></span>
+                        <span class="thumb-meta"><span>docextract</span><span class="muted">LLM pipeline</span></span>
+                    </a>
                 </li>
-
-                <li class="experience-item fade-in">
-                    <div class="experience-head">
-                        <h3>Technical Support Analyst, Level 3</h3>
-                        <p class="experience-period">Jul 2024 &ndash; Mar 2026</p>
-                    </div>
-                    <p class="experience-org">Konecta &middot; +Móvil account</p>
-                    <p>Real-time troubleshooting of FTTH/HFC, IPTV and VoIP; mass-outage detection and incident management under SLAs.</p>
+                <li>
+                    <a href="#parche-natural" class="thumb">
+                        <span class="thumb-img"><img src="images/parche-natural/hero.jpg" alt=""></span>
+                        <span class="thumb-meta"><span>Parche Natural</span><span class="muted">Backend + Android</span></span>
+                    </a>
                 </li>
+                <li>
+                    <a href="#libertad-1" class="thumb">
+                        <span class="thumb-img"><img src="images/libertad1/orbita.jpg" alt=""></span>
+                        <span class="thumb-meta"><span>Libertad-1</span><span class="muted">C++ game</span></span>
+                    </a>
+                </li>
+            </ul>
+        </section>
 
-            </ol>
-        </div>
-    </section>
+        <!-- WORK -->
+        <section class="section" id="work">
+            <div class="wrap">
+                <div class="section-head">
+                    <p class="eyebrow">Work</p>
+                    <h2>Selected projects</h2>
+                </div>
 
-    <!-- SKILLS -->
-    <section id="habilidades">
-        <div class="section-container">
-            <div class="section-header fade-in">
-                <h2 class="section-title">Skills</h2>
-                <p class="section-subtitle">Tech stack & tools</p>
-                <div class="section-line"></div>
-            </div>
-            <div class="skills-grid">
-                <div class="skill-category fade-in">
-                    <div class="skill-category-header">
-                        <div class="skill-category-icon">&#9881;</div>
-                        <h3>Backend</h3>
-                    </div>
-                    <div class="skill-tags">
-                        <span class="skill-tag">TypeScript</span>
-                        <span class="skill-tag">Node.js</span>
-                        <span class="skill-tag">NestJS</span>
-                        <span class="skill-tag">Express.js</span>
-                        <span class="skill-tag">Zod</span>
-                        <span class="skill-tag">REST APIs</span>
-                        <span class="skill-tag">JWT</span>
-                    </div>
-                </div>
-                <div class="skill-category fade-in">
-                    <div class="skill-category-header">
-                        <div class="skill-category-icon">&#128451;</div>
-                        <h3>Databases</h3>
-                    </div>
-                    <div class="skill-tags">
-                        <span class="skill-tag">PostgreSQL</span>
-                        <span class="skill-tag">Supabase</span>
-                        <span class="skill-tag">PostGIS</span>
-                        <span class="skill-tag">Row-level security</span>
-                        <span class="skill-tag">MySQL</span>
-                    </div>
-                </div>
-                <div class="skill-category fade-in">
-                    <div class="skill-category-header">
-                        <div class="skill-category-icon">&#128241;</div>
-                        <h3>Mobile</h3>
-                    </div>
-                    <div class="skill-tags">
-                        <span class="skill-tag">React Native</span>
-                        <span class="skill-tag">Expo</span>
-                        <span class="skill-tag">Expo Router</span>
-                        <span class="skill-tag">TanStack Query</span>
-                        <span class="skill-tag">Push (FCM)</span>
-                    </div>
-                </div>
-                <div class="skill-category fade-in">
-                    <div class="skill-category-header">
-                        <div class="skill-category-icon">&#129302;</div>
-                        <h3>AI & Cloud</h3>
-                    </div>
-                    <div class="skill-tags">
-                        <span class="skill-tag">Claude API</span>
-                        <span class="skill-tag">AWS Bedrock</span>
-                        <span class="skill-tag">AI Agents</span>
-                        <span class="skill-tag">LLMs</span>
-                        <span class="skill-tag">Strands SDK</span>
-                        <span class="skill-tag">LiteLLM</span>
-                    </div>
-                </div>
-                <div class="skill-category fade-in">
-                    <div class="skill-category-header">
-                        <div class="skill-category-icon">&#128736;</div>
-                        <h3>Languages & Tools</h3>
-                    </div>
-                    <div class="skill-tags">
-                        <span class="skill-tag">Python</span>
-                        <span class="skill-tag">Java</span>
-                        <span class="skill-tag">C++17</span>
-                        <span class="skill-tag">Qt 6</span>
-                        <span class="skill-tag">CMake</span>
-                        <span class="skill-tag">Git</span>
-                        <span class="skill-tag">GitHub</span>
-                        <span class="skill-tag">GitHub Actions</span>
-                        <span class="skill-tag">Vitest</span>
-                    </div>
-                </div>
-                <div class="skill-category fade-in">
-                    <div class="skill-category-header">
-                        <div class="skill-category-icon">&#127760;</div>
-                        <h3>Networking</h3>
-                    </div>
-                    <div class="skill-tags">
-                        <span class="skill-tag">CCNA v7</span>
-                        <span class="skill-tag">IPv4/IPv6</span>
-                        <span class="skill-tag">Ethernet</span>
-                        <span class="skill-tag">Routers</span>
-                        <span class="skill-tag">VPN</span>
-                        <span class="skill-tag">SSO</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
- 
-    <!-- PROJECTS -->
-    <section id="proyectos">
-        <div class="section-container">
-            <div class="section-header fade-in">
-                <h2 class="section-title">Projects</h2>
-                <p class="section-subtitle">What I've built</p>
-                <div class="section-line"></div>
-            </div>
-            <div class="projects-grid">
-
-                <div class="project-card featured fade-in">
-                    <div class="project-img">
-                        <video src="images/barbatus/portada.mp4" poster="images/barbatus/portada.jpg" autoplay muted loop playsinline aria-label="Barbatus app screens: exploring barbershops, booking and the owner's agenda"></video>
-                    </div>
-                    <div class="project-info">
-                        <span class="project-badge">Featured</span>
-                        <h3>Barbatus &mdash; Booking backend + Android app</h3>
+                <article class="project" id="barbatus">
+                    <div class="project-text">
+                        <p class="project-kicker"><span>01</span> Backend + Android app</p>
+                        <h3>Barbatus</h3>
                         <p>Book a barbershop near you, or a barber who comes to your home, in Medellín. The hard part lives in Postgres: an exclusion constraint makes double bookings impossible even when two people tap the same slot at once, slots are computed in the shop&rsquo;s time zone, row-level security guards every table, and push notifications fire from database triggers. Customers, shop owners and barbers share one React Native app on top.</p>
-                        <div class="project-shots">
+                        <p class="stack">PostgreSQL &middot; PostGIS &middot; Supabase &middot; TypeScript &middot; React Native &middot; Expo</p>
+                        <p class="links">
+                            <a href="barbatus.html">Case study &rarr;</a>
+                            <a href="barbatus.html#video">Watch video &rarr;</a>
+                        </p>
+                    </div>
+                    <div class="project-media">
+                        <div class="frame">
+                            <video src="images/barbatus/portada.mp4" poster="images/barbatus/portada.jpg" autoplay muted loop playsinline aria-label="Barbatus app screens: exploring barbershops, booking and the owner's agenda"></video>
+                        </div>
+                        <div class="shots">
                             <img src="images/barbatus/explorar.jpg" alt="Explore: barbershops near you" loading="lazy">
                             <img src="images/barbatus/reserva.jpg" alt="Booking a barber and time" loading="lazy">
                             <img src="images/barbatus/seguimiento.jpg" alt="Home visit tracking" loading="lazy">
                             <img src="images/barbatus/agenda.jpg" alt="Owner agenda" loading="lazy">
                         </div>
-                        <div class="project-tech">
-                            <span>PostgreSQL</span>
-                            <span>PostGIS</span>
-                            <span>Supabase</span>
-                            <span>TypeScript</span>
-                            <span>React Native</span>
-                            <span>Expo</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="barbatus.html">&#128196; Case study</a>
-                            <a href="barbatus.html#video">&#9654; Watch video</a>
-                        </div>
                     </div>
-                </div>
+                </article>
 
-                <div class="project-card featured featured-reverse fade-in">
-                    <a class="project-img project-img-diagram diagram-link" href="images/docextract/architecture.svg" target="_blank" rel="noopener" title="Open the full diagram">
-                        <img src="images/docextract/architecture.svg" alt="docextract architecture: a small model classifies the document, a larger one extracts the fields, then tested code normalizes and validates them and an eval compares against ground truth">
-                        <span class="diagram-hint">View full diagram &#8599;</span>
-                    </a>
-                    <div class="project-info">
-                        <span class="project-badge">AI engineering</span>
-                        <h3>docextract &mdash; Document extraction with LLMs</h3>
+                <article class="project" id="docextract">
+                    <div class="project-text">
+                        <p class="project-kicker"><span>02</span> AI engineering</p>
+                        <h3>docextract</h3>
                         <p>Classifies PDFs and images (invoices, receipts&hellip;) and extracts validated, structured data with Claude &mdash; then measures how well it did against ground truth. The model reads; tested code normalizes ids, currencies and rounding, and business rules flag totals that don't add up. A small model classifies from the first pages only, the cache is keyed on file, model and prompt, and <code>npm run eval</code> reports accuracy per field, tokens, cost and latency. Tests run against a fake LLM client, with no API key.</p>
-                        <div class="project-tech">
-                            <span>TypeScript</span>
-                            <span>Node.js</span>
-                            <span>Claude API</span>
-                            <span>Zod</span>
-                            <span>Vitest</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/21Miloo/docextract" target="_blank" rel="noopener noreferrer">&#128279; GitHub</a>
-                            <a href="images/docextract/architecture.svg" target="_blank" rel="noopener">&#128506; Architecture</a>
-                            <a href="images/docextract/pipeline-flow.svg" target="_blank" rel="noopener">&#128506; Pipeline flow</a>
-                        </div>
+                        <p class="stack">TypeScript &middot; Node.js &middot; Claude API &middot; Zod &middot; Vitest</p>
+                        <p class="links">
+                            <a href="https://github.com/21Miloo/docextract" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
+                            <a href="images/docextract/architecture.svg" target="_blank" rel="noopener">Architecture &nearr;</a>
+                            <a href="images/docextract/pipeline-flow.svg" target="_blank" rel="noopener">Pipeline flow &nearr;</a>
+                        </p>
                     </div>
-                </div>
+                    <div class="project-media">
+                        <a class="frame frame-diagram" href="images/docextract/architecture.svg" target="_blank" rel="noopener" title="Open the full diagram">
+                            <img src="images/docextract/architecture.svg" alt="docextract architecture: a small model classifies the document, a larger one extracts the fields, then tested code normalizes and validates them and an eval compares against ground truth" loading="lazy">
+                            <span class="frame-hint">Open full diagram &nearr;</span>
+                        </a>
+                    </div>
+                </article>
 
-                <div class="project-card fade-in">
-                    <div class="project-img">
-                        <img class="banner" src="images/parche-natural/hero.jpg" alt="Three Parche Natural screens: the place of the day, a place detail, and the form for publishing a new place" loading="lazy">
-                    </div>
-                    <div class="project-info">
-                        <h3>Parche Natural &mdash; Supabase backend + Android app</h3>
+                <article class="project" id="parche-natural">
+                    <div class="project-text">
+                        <p class="project-kicker"><span>03</span> Supabase backend + Android app</p>
+                        <h3>Parche Natural</h3>
                         <p>Find charcos, waterfalls and rivers across Colombia. Backend on Supabase: Postgres with row-level security, auth, image uploads, and a scheduled job that keeps the free-tier project from being paused. What makes it useful is the part no map has: written directions for the last few kilometres of unsigned dirt road. I left that field empty on every place I could not verify rather than guess &mdash; wrong directions there don't annoy a user, they get someone lost after dark.</p>
-                        <div class="project-shots">
+                        <p class="stack">PostgreSQL &middot; Supabase &middot; GitHub Actions &middot; TypeScript &middot; React Native &middot; Expo</p>
+                        <p class="links">
+                            <a href="parche-natural.html">Case study &rarr;</a>
+                            <!-- El repo es privado. Cuando lo hagas publico, descomenta este enlace:
+                            <a href="https://github.com/21Esteban/parche-natural" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
+                            -->
+                        </p>
+                    </div>
+                    <div class="project-media">
+                        <div class="frame">
+                            <img src="images/parche-natural/hero.jpg" alt="Three Parche Natural screens: the place of the day, a place detail, and the form for publishing a new place" loading="lazy">
+                        </div>
+                        <div class="shots">
                             <img src="images/parche-natural/detalle.jpg" alt="Place detail screen" loading="lazy">
                             <img src="images/parche-natural/indicaciones.png" alt="Place detail scrolled to the written directions section, showing the empty state when nobody has verified them yet" loading="lazy">
                             <img src="images/parche-natural/publicar.png" alt="Form for publishing a new place" loading="lazy">
                         </div>
-                        <div class="project-tech">
-                            <span>PostgreSQL</span>
-                            <span>Supabase</span>
-                            <span>GitHub Actions</span>
-                            <span>TypeScript</span>
-                            <span>React Native</span>
-                            <span>Expo</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="parche-natural.html">&#128196; Case study</a>
-                            <!-- El repo es privado. Cuando lo hagas publico, descomenta este enlace:
-                            <a href="https://github.com/21Esteban/parche-natural" target="_blank" rel="noopener noreferrer">&#128279; GitHub</a>
-                            -->
-                        </div>
                     </div>
-                </div>
- 
-                <div class="project-card fade-in">
-                    <div class="project-img">
-                        <img src="images/libertad1/orbita.jpg" alt="Level 2: the ship orbiting Earth while defending the satellite">
-                    </div>
-                    <div class="project-info">
-                        <h3>Libertad-1 Orbital Guardian &mdash; C++ game</h3>
-                        <p>A two-level game about Libertad 1, Colombia's first satellite, built in a team of two for a university course. I did the engine and the orbital level: Newtonian gravity integrated with semi-implicit Euler (plain Euler made orbits spiral out), a fixed 120&nbsp;Hz physics step, and an enemy agent that splits its orbit into 8 sectors, learns which ones get through your defence and saves what it learned for the next game.</p>
-                        <div class="project-shots project-shots-wide">
-                            <img src="images/libertad1/laboratorio.jpg" alt="Level 1: the robot in the lab while a drone watches with its vision cone">
-                            <img src="images/libertad1/fase3.jpg" alt="Level 2, final phase: the enemy launches drones at the satellite">
-                        </div>
-                        <div class="project-tech">
-                            <span>C++17</span>
-                            <span>Qt 6</span>
-                            <span>CMake</span>
-                            <span>Physics simulation</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/21Miloo/libertad1-orbital-guardian" target="_blank" rel="noopener noreferrer">&#128279; GitHub</a>
-                            <a href="https://youtu.be/0un3qlZG40I" target="_blank" rel="noopener noreferrer">&#9654; Trailer</a>
-                        </div>
-                    </div>
-                </div>
- 
-            </div>
-        </div>
-    </section>
- 
-    <!-- EDUCATION -->
-    <section id="educacion">
-        <div class="section-container">
-            <div class="section-header fade-in">
-                <h2 class="section-title">Education</h2>
-                <p class="section-subtitle">Academic background</p>
-                <div class="section-line"></div>
-            </div>
-            <div class="education-grid">
-                <div class="education-card fade-in">
-                    <div class="education-icon">&#127891;</div>
-                    <h3>Electronics Engineering</h3>
-                    <p class="institution">Universidad de Antioquia</p>
-                    <p class="period">2024 &mdash; Present</p>
-                </div>
-                <div class="education-card fade-in">
-                    <div class="education-icon">&#128187;</div>
-                    <h3>Computer Engineering <span class="edu-local">(Ingeniería Informática)</span></h3>
-                    <p class="institution">I.U. de Envigado</p>
-                    <p class="period">2022 &mdash; 2024 &nbsp;<span class="edu-note">Transferred to UdeA</span></p>
-                </div>
-                <div class="education-card fade-in">
-                    <div class="education-icon">&#127760;</div>
-                    <h3>CCNA v7: Introduction to Networks</h3>
-                    <p class="institution">Cisco Networking Academy</p>
-                    <p class="period">Completed</p>
-                </div>
-            </div>
-            <p class="languages fade-in"><span class="languages-label">Languages</span> Spanish (native) &middot; English (A2, learning)</p>
-        </div>
-    </section>
- 
-    <!-- CONTACT -->
-    <section id="contacto">
-        <div class="section-container">
-            <div class="section-header fade-in">
-                <h2 class="section-title">Contact</h2>
-                <p class="section-subtitle">Let's talk about your project</p>
-                <div class="section-line"></div>
-            </div>
-            <div class="contact-grid fade-in">
-                <div class="contact-card">
-                    <div class="contact-icon">&#128231;</div>
-                    <h4>Email</h4>
-                    <a href="mailto:camilo052110@gmail.com">camilo052110@gmail.com</a>
-                </div>
-                <div class="contact-card">
-                    <div class="contact-icon">&#128205;</div>
-                    <h4>Location</h4>
-                    <p>Itagüí, Antioquia, Colombia</p>
-                </div>
-                <div class="contact-card">
-                    <div class="contact-icon">&#128100;</div>
-                    <h4>Availability</h4>
-                    <p>Freelance &amp; Full-time · Remote</p>
-                </div>
-            </div>
-            <div class="social-links fade-in">
-                <a href="https://github.com/21Miloo" target="_blank" rel="noopener noreferrer" class="social-link" title="GitHub" aria-label="GitHub">
-                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-                </a>
-                <a href="https://www.linkedin.com/in/camilo-lopez-castrillon-39066925b/" target="_blank" rel="noopener noreferrer" class="social-link" title="LinkedIn" aria-label="LinkedIn">
-                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-                </a>
-                <a href="cv/Camilo-Lopez-CV.pdf" download="Camilo-Lopez-CV.pdf" class="social-link" title="Download CV (PDF, in Spanish)" aria-label="Download CV">
-                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
-                </a>
-            </div>
-        </div>
-    </section>
+                </article>
 
-    <!-- FOOTER -->
-    <footer>
-        <p><span>&copy; 2026</span> Camilo Lopez &mdash; Built with curiosity and coffee.</p>
+                <article class="project" id="libertad-1">
+                    <div class="project-text">
+                        <p class="project-kicker"><span>04</span> C++ game</p>
+                        <h3>Libertad-1 Orbital Guardian</h3>
+                        <p>A two-level game about Libertad 1, Colombia's first satellite, built in a team of two for a university course. I did the engine and the orbital level: Newtonian gravity integrated with semi-implicit Euler (plain Euler made orbits spiral out), a fixed 120&nbsp;Hz physics step, and an enemy agent that splits its orbit into 8 sectors, learns which ones get through your defence and saves what it learned for the next game.</p>
+                        <p class="stack">C++17 &middot; Qt 6 &middot; CMake &middot; Physics simulation</p>
+                        <p class="links">
+                            <a href="https://github.com/21Miloo/libertad1-orbital-guardian" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
+                            <a href="https://youtu.be/0un3qlZG40I" target="_blank" rel="noopener noreferrer">Trailer &nearr;</a>
+                        </p>
+                    </div>
+                    <div class="project-media">
+                        <div class="frame">
+                            <img src="images/libertad1/orbita.jpg" alt="Level 2: the ship orbiting Earth while defending the satellite" loading="lazy">
+                        </div>
+                        <div class="shots shots-wide">
+                            <img src="images/libertad1/laboratorio.jpg" alt="Level 1: the robot in the lab while a drone watches with its vision cone" loading="lazy">
+                            <img src="images/libertad1/fase3.jpg" alt="Level 2, final phase: the enemy launches drones at the satellite" loading="lazy">
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- EXPERIENCE -->
+        <section class="section" id="experience">
+            <div class="wrap">
+                <div class="section-head">
+                    <p class="eyebrow">Experience</p>
+                    <h2>Where I've worked</h2>
+                </div>
+                <ol class="rows">
+                    <li class="row">
+                        <p class="row-date">Apr 2026 &ndash; Nov 2026</p>
+                        <div class="row-main">
+                            <h3>Backend Developer <span class="pill">Freelance</span></h3>
+                            <p class="row-org">Intellygence S.A.S.</p>
+                        </div>
+                        <p class="row-desc">Backoffice module (companies, branches, users, auth) in PHP/CodeIgniter; commercial analytics dashboards.</p>
+                    </li>
+                    <li class="row">
+                        <p class="row-date">Apr 2026 &ndash; Jul 2026</p>
+                        <div class="row-main">
+                            <h3>AI Developer <span class="pill">Freelance</span></h3>
+                            <p class="row-org">Confidential project &middot; financial / compliance</p>
+                        </div>
+                        <p class="row-desc">Multi-agent KYC document-intelligence POC with Strands Agents on AWS Bedrock; cross-model validation, Zod schemas, CloudWatch cost monitoring.</p>
+                    </li>
+                    <li class="row">
+                        <p class="row-date">Jul 2024 &ndash; Mar 2026</p>
+                        <div class="row-main">
+                            <h3>Technical Support Analyst, Level 3</h3>
+                            <p class="row-org">Konecta &middot; +Móvil account</p>
+                        </div>
+                        <p class="row-desc">Real-time troubleshooting of FTTH/HFC, IPTV and VoIP; mass-outage detection and incident management under SLAs.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section class="section" id="about">
+            <div class="wrap">
+                <div class="section-head">
+                    <p class="eyebrow">About</p>
+                    <h2>Backend developer focused on generative AI and agent systems</h2>
+                </div>
+
+                <div class="about-grid">
+                    <img class="portrait" src="images/camilo.webp" alt="Camilo Lopez" width="640" height="640" loading="lazy">
+                    <div class="about-text">
+                        <p class="about-lead">I build APIs, LLM pipelines and cloud integrations with TypeScript, Node.js, NestJS and Python. I've delivered freelance work on a multi-agent document-intelligence POC on AWS Bedrock and backend modules in PHP/CodeIgniter. Before that, ~2 years in telecom technical support (FTTH/HFC, IPTV, VoIP), which gave me a solid networking base (CCNA).</p>
+                        <dl class="facts">
+                            <div>
+                                <dt>Focus</dt>
+                                <dd>REST APIs, backend services and AI agents. TypeScript + Node.js on the backend, AWS Bedrock for generative AI integrations.</dd>
+                            </div>
+                            <div>
+                                <dt>Engineering</dt>
+                                <dd>Electronics Engineering student at Universidad de Antioquia. I approach software the way I approach circuits: from first principles, not just documentation.</dd>
+                            </div>
+                            <div>
+                                <dt>Availability</dt>
+                                <dd>Backend or AI-focused roles, freelance or full-time. Based in Colombia, open to remote work. Currently improving my English.</dd>
+                            </div>
+                        </dl>
+                    </div>
+                </div>
+
+                <h3 class="sub-head">Stack</h3>
+                <div class="stack-grid">
+                    <div class="stack-group">
+                        <h4>Backend</h4>
+                        <p>TypeScript, Node.js, NestJS, Express.js, Zod, REST APIs, JWT</p>
+                    </div>
+                    <div class="stack-group">
+                        <h4>Databases</h4>
+                        <p>PostgreSQL, Supabase, PostGIS, Row-level security, MySQL</p>
+                    </div>
+                    <div class="stack-group">
+                        <h4>AI &amp; Cloud</h4>
+                        <p>Claude API, AWS Bedrock, AI Agents, LLMs, Strands SDK, LiteLLM</p>
+                    </div>
+                    <div class="stack-group">
+                        <h4>Mobile</h4>
+                        <p>React Native, Expo, Expo Router, TanStack Query, Push (FCM)</p>
+                    </div>
+                    <div class="stack-group">
+                        <h4>Languages &amp; Tools</h4>
+                        <p>Python, Java, C++17, Qt 6, CMake, Git, GitHub, GitHub Actions, Vitest</p>
+                    </div>
+                    <div class="stack-group">
+                        <h4>Networking</h4>
+                        <p>CCNA v7, IPv4/IPv6, Ethernet, Routers, VPN, SSO</p>
+                    </div>
+                </div>
+
+                <h3 class="sub-head">Education</h3>
+                <ol class="rows rows-compact">
+                    <li class="row">
+                        <p class="row-date">2024 &ndash; Present</p>
+                        <div class="row-main">
+                            <h3>Electronics Engineering</h3>
+                            <p class="row-org">Universidad de Antioquia</p>
+                        </div>
+                    </li>
+                    <li class="row">
+                        <p class="row-date">2022 &ndash; 2024</p>
+                        <div class="row-main">
+                            <h3>Computer Engineering <span class="row-org-inline">(Ingeniería Informática)</span></h3>
+                            <p class="row-org">I.U. de Envigado &middot; Transferred to UdeA</p>
+                        </div>
+                    </li>
+                    <li class="row">
+                        <p class="row-date">Completed</p>
+                        <div class="row-main">
+                            <h3>CCNA v7: Introduction to Networks</h3>
+                            <p class="row-org">Cisco Networking Academy</p>
+                        </div>
+                    </li>
+                </ol>
+                <p class="languages"><span class="eyebrow">Languages</span> Spanish (native) &middot; English (A2, learning)</p>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section class="section contact" id="contact">
+            <div class="wrap">
+                <p class="eyebrow">Contact</p>
+                <h2>Open to backend and applied-AI roles.</h2>
+                <a class="contact-mail" href="mailto:camilo052110@gmail.com">camilo052110@gmail.com</a>
+                <ul class="contact-links">
+                    <li><a href="https://github.com/21Miloo" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a></li>
+                    <li><a href="https://www.linkedin.com/in/camilo-lopez-castrillon-39066925b/" target="_blank" rel="noopener noreferrer">LinkedIn &nearr;</a></li>
+                    <li><a href="cv/Camilo-Lopez-CV.pdf" download="Camilo-Lopez-CV.pdf" title="PDF, in Spanish">Download CV (PDF, Spanish)</a></li>
+                </ul>
+                <p class="muted">Itagüí, Antioquia, Colombia &middot; Freelance &amp; full-time &middot; Remote</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap footer-inner">
+            <span>&copy; 2026 Camilo Lopez</span>
+            <a href="#top">Back to top &uarr;</a>
+        </div>
     </footer>
- 
-    <script src="script.js"></script>
- 
+
+    <script src="script-d.js"></script>
 </body>
 </html>
