@@ -338,6 +338,8 @@ section {
 .trait-icon {
     font-size: 1.5rem;
     margin-bottom: 0.75rem;
+    color: var(--accent);
+    line-height: 1;
 }
 
 .trait-card h3 {
@@ -373,8 +375,35 @@ section {
     font-weight: 500;
 }
 
-.interest-item span:first-child {
-    font-size: 1.3rem;
+.interest-item .icon {
+    font-size: 1.25rem;
+    color: var(--accent);
+}
+
+/* ===== ICONOS SVG ===== */
+.icon {
+    width: 1em;
+    height: 1em;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.icon-fill {
+    fill: currentColor;
+    stroke: none;
+}
+
+.skill-category-icon,
+.education-icon {
+    color: var(--accent);
+}
+
+.project-links .icon {
+    font-size: 1rem;
 }
 
 /* ===== SKILLS ===== */
@@ -795,8 +824,10 @@ section {
 }
 
 .contact-icon {
-    font-size: 1.6rem;
+    font-size: 1.5rem;
     margin-bottom: 0.75rem;
+    color: var(--accent);
+    line-height: 1;
 }
 
 .contact-card h4 {
